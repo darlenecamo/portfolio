@@ -9,41 +9,41 @@
 <link href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&amp;family=Plus+Jakarta+Sans:wght@400;500;600;700&amp;family=JetBrains+Mono:wght@400;500&amp;display=swap" rel="stylesheet">
 <style>
   :root {
-    --bg: #FAF9F6;
+    --bg: #FFF9FB;
     --surface: #FFFFFF;
-    --surface-2: #F3F1EC;
-    --ink: #16161A;
-    --ink-2: #4A4A55;
-    --muted: #7A7A86;
-    --line: rgba(22, 22, 26, 0.09);
-    --line-strong: rgba(22, 22, 26, 0.16);
-    --accent: #1D4ED8;
-    --accent-soft: rgba(29, 78, 216, 0.08);
-    --accent-2: #0F766E;
-    --accent-2-soft: rgba(15, 118, 110, 0.09);
-    --shadow-sm: 0 1px 2px rgba(22, 22, 26, 0.04);
-    --shadow-md: 0 10px 30px -10px rgba(22, 22, 26, 0.08), 0 1px 3px rgba(22, 22, 26, 0.04);
-    --shadow-lg: 0 24px 60px -15px rgba(22, 22, 26, 0.14);
+    --surface-2: #FCEEF3;
+    --ink: #271520;
+    --ink-2: #593949;
+    --muted: #8C6A7B;
+    --line: rgba(157, 23, 77, 0.11);
+    --line-strong: rgba(157, 23, 77, 0.22);
+    --accent: #BE185D;
+    --accent-soft: rgba(190, 24, 93, 0.09);
+    --accent-2: #9D174D;
+    --accent-2-soft: rgba(157, 23, 77, 0.09);
+    --shadow-sm: 0 1px 2px rgba(131, 24, 67, 0.05);
+    --shadow-md: 0 10px 30px -10px rgba(131, 24, 67, 0.10), 0 1px 3px rgba(131, 24, 67, 0.05);
+    --shadow-lg: 0 24px 60px -15px rgba(131, 24, 67, 0.18);
     --radius: 16px;
     --radius-sm: 10px;
   }
 
   [data-theme="dark"] {
-    --bg: #0F1014;
-    --surface: #17181E;
-    --surface-2: #1F2129;
-    --ink: #F4F4F6;
-    --ink-2: #B4B6C2;
-    --muted: #7C7F8E;
-    --line: rgba(255, 255, 255, 0.08);
-    --line-strong: rgba(255, 255, 255, 0.16);
-    --accent: #60A5FA;
-    --accent-soft: rgba(96, 165, 250, 0.12);
-    --accent-2: #2DD4BF;
-    --accent-2-soft: rgba(45, 212, 191, 0.12);
-    --shadow-sm: 0 1px 2px rgba(0, 0, 0, 0.3);
-    --shadow-md: 0 12px 32px -12px rgba(0, 0, 0, 0.55);
-    --shadow-lg: 0 24px 60px -15px rgba(0, 0, 0, 0.75);
+    --bg: #140D12;
+    --surface: #1D141A;
+    --surface-2: #281B24;
+    --ink: #FDF2F7;
+    --ink-2: #E2C2D2;
+    --muted: #A98698;
+    --line: rgba(244, 114, 182, 0.12);
+    --line-strong: rgba(244, 114, 182, 0.24);
+    --accent: #F472B6;
+    --accent-soft: rgba(244, 114, 182, 0.14);
+    --accent-2: #FB7185;
+    --accent-2-soft: rgba(251, 113, 133, 0.14);
+    --shadow-sm: 0 1px 2px rgba(0, 0, 0, 0.35);
+    --shadow-md: 0 12px 32px -12px rgba(0, 0, 0, 0.6);
+    --shadow-lg: 0 24px 60px -15px rgba(0, 0, 0, 0.8);
   }
 
   * { box-sizing: border-box; margin: 0; padding: 0; }
@@ -75,7 +75,7 @@
     z-index: 40;
     backdrop-filter: blur(14px);
     -webkit-backdrop-filter: blur(14px);
-    background: color-mix(in srgb, var(--bg) 82%, transparent);
+    background: color-mix(in srgb, var(--bg) 84%, transparent);
     border-bottom: 1px solid var(--line);
   }
 
@@ -102,8 +102,8 @@
     width: 32px;
     height: 32px;
     border-radius: 9px;
-    background: var(--ink);
-    color: var(--bg);
+    background: var(--accent);
+    color: #FFFFFF;
     display: grid;
     place-items: center;
     font-family: 'Instrument Serif', serif;
@@ -126,7 +126,7 @@
     transition: color 0.18s ease;
   }
 
-  .nav-links a:hover { color: var(--ink); }
+  .nav-links a:hover { color: var(--accent); }
 
   .nav-actions {
     display: flex;
@@ -153,7 +153,8 @@
   }
 
   .icon-btn:hover {
-    border-color: var(--ink);
+    border-color: var(--accent);
+    color: var(--accent);
     transform: translateY(-1px);
   }
 
@@ -161,9 +162,9 @@
     height: 38px;
     padding: 0 16px;
     border-radius: 999px;
-    border: 1px solid var(--ink);
-    background: var(--ink);
-    color: var(--bg);
+    border: 1px solid var(--accent);
+    background: var(--accent);
+    color: #FFFFFF;
     font-family: inherit;
     font-size: 13.5px;
     font-weight: 600;
@@ -175,8 +176,12 @@
     transition: all 0.18s ease;
   }
 
+  [data-theme="dark"] .btn-primary {
+    color: #140D12;
+  }
+
   .btn-primary:hover {
-    opacity: 0.9;
+    opacity: 0.92;
     transform: translateY(-1px);
   }
 
@@ -199,7 +204,7 @@
   }
 
   .btn-secondary:hover {
-    border-color: var(--ink);
+    border-color: var(--accent);
     background: var(--surface-2);
   }
 
@@ -222,8 +227,8 @@
     gap: 8px;
     padding: 6px 12px;
     border-radius: 999px;
-    background: var(--accent-2-soft);
-    color: var(--accent-2);
+    background: var(--accent-soft);
+    color: var(--accent);
     font-size: 12.5px;
     font-weight: 600;
     margin-bottom: 20px;
@@ -244,6 +249,7 @@
     line-height: 1.03;
     letter-spacing: -0.025em;
     margin-bottom: 14px;
+    color: var(--ink);
   }
 
   h1.hero-title em {
@@ -254,7 +260,7 @@
   .hero-role {
     font-size: 17px;
     font-weight: 600;
-    color: var(--ink);
+    color: var(--accent-2);
     letter-spacing: -0.01em;
     margin-bottom: 16px;
   }
@@ -321,7 +327,7 @@
     padding: 3px 8px;
     border-radius: 6px;
     background: var(--surface-2);
-    color: var(--ink-2);
+    color: var(--accent);
   }
 
   .metrics-grid {
@@ -342,7 +348,7 @@
     font-family: 'Instrument Serif', serif;
     font-size: 30px;
     line-height: 1.1;
-    color: var(--ink);
+    color: var(--accent);
   }
 
   .metric-label {
@@ -403,6 +409,7 @@
     font-size: clamp(32px, 4.2vw, 44px);
     line-height: 1.1;
     letter-spacing: -0.02em;
+    color: var(--ink);
   }
 
   .section-sub {
@@ -433,14 +440,18 @@
   }
 
   .filter-btn:hover {
-    color: var(--ink);
-    border-color: var(--ink);
+    color: var(--accent);
+    border-color: var(--accent);
   }
 
   .filter-btn.active {
-    background: var(--ink);
-    color: var(--bg);
-    border-color: var(--ink);
+    background: var(--accent);
+    color: #FFFFFF;
+    border-color: var(--accent);
+  }
+
+  [data-theme="dark"] .filter-btn.active {
+    color: #140D12;
   }
 
   /* Projects Grid */
@@ -466,7 +477,7 @@
   .project-card:hover {
     transform: translateY(-3px);
     box-shadow: var(--shadow-md);
-    border-color: var(--line-strong);
+    border-color: var(--accent);
   }
 
   .project-top {
@@ -497,6 +508,7 @@
     letter-spacing: -0.015em;
     margin-top: 10px;
     margin-bottom: 8px;
+    color: var(--ink);
   }
 
   .project-desc {
@@ -506,7 +518,7 @@
 
   .project-outcome {
     background: var(--bg);
-    border-left: 3px solid var(--accent-2);
+    border-left: 3px solid var(--accent);
     padding: 10px 12px;
     border-radius: 0 8px 8px 0;
     font-size: 13px;
@@ -514,7 +526,7 @@
   }
 
   .project-outcome strong {
-    color: var(--accent-2);
+    color: var(--accent);
     font-weight: 600;
   }
 
@@ -578,7 +590,7 @@
 
   .tab-btn.active {
     background: var(--surface);
-    color: var(--ink);
+    color: var(--accent);
     box-shadow: var(--shadow-sm);
   }
 
@@ -632,6 +644,7 @@
   .role-title {
     font-size: 17px;
     font-weight: 700;
+    color: var(--ink);
   }
 
   .role-company {
@@ -676,6 +689,7 @@
     display: flex;
     align-items: center;
     gap: 8px;
+    color: var(--ink);
   }
 
   .skill-tags {
@@ -711,6 +725,7 @@
     font-size: 16px;
     font-weight: 700;
     margin-bottom: 12px;
+    color: var(--ink);
   }
 
   .info-list {
@@ -786,14 +801,17 @@
     border-radius: 8px;
     border: 1px solid var(--line-strong);
     background: var(--bg);
-    color: var(--ink);
+    color: var(--accent);
     font-size: 12px;
-    font-weight: 500;
+    font-weight: 600;
     cursor: pointer;
     flex-shrink: 0;
   }
 
-  .copy-mini:hover { border-color: var(--ink); }
+  .copy-mini:hover {
+    border-color: var(--accent);
+    background: var(--surface-2);
+  }
 
   .form-group {
     margin-bottom: 14px;
@@ -829,6 +847,31 @@
     resize: vertical;
   }
 
+  .form-success-box {
+    display: none;
+    padding: 20px;
+    border-radius: var(--radius-sm);
+    background: var(--surface-2);
+    border: 1px solid var(--line-strong);
+    color: var(--ink);
+  }
+
+  .form-success-box.visible {
+    display: block;
+  }
+
+  .form-success-box h4 {
+    color: var(--accent);
+    font-size: 16px;
+    margin-bottom: 6px;
+  }
+
+  .form-success-box p {
+    font-size: 14px;
+    color: var(--ink-2);
+    margin-bottom: 12px;
+  }
+
   /* Footer */
   footer {
     padding: 36px 0;
@@ -848,7 +891,7 @@
   .modal-backdrop {
     position: fixed;
     inset: 0;
-    background: rgba(10, 11, 14, 0.6);
+    background: rgba(24, 12, 19, 0.6);
     backdrop-filter: blur(6px);
     display: none;
     align-items: center;
@@ -918,8 +961,8 @@
     bottom: 24px;
     left: 50%;
     transform: translateX(-50%) translateY(20px);
-    background: var(--ink);
-    color: var(--bg);
+    background: var(--accent);
+    color: #FFFFFF;
     padding: 10px 18px;
     border-radius: 999px;
     font-size: 13.5px;
@@ -929,6 +972,10 @@
     transition: all 0.22s ease;
     z-index: 200;
     box-shadow: var(--shadow-lg);
+  }
+
+  [data-theme="dark"] .toast {
+    color: #140D12;
   }
 
   .toast.show {
@@ -1010,9 +1057,9 @@
         </div>
 
         <div class="hero-meta">
-          <span>📍 Lobo, Batangas, Philippines</span>
+          <span>📍 Batangas, Philippines</span>
           <span>🌐 Remote / Global Teams</span>
-          <span>✉️ darlenecamo@gmail.com</span>
+          <span>✉️ darlenecamoava@gmail.com</span>
         </div>
       </div>
 
@@ -1153,7 +1200,7 @@
           <div class="info-card">
             <h3>Remote Work Readiness</h3>
             <ul class="info-list">
-              <li><span><strong>Location</strong></span><span>Lobo, Batangas, Philippines</span></li>
+              <li><span><strong>Location</strong></span><span>Batangas, Philippines</span></li>
               <li><span><strong>Work Mode</strong></span><span>100% Remote / Asynchronous &amp; Live</span></li>
               <li><span><strong>Core Strengths</strong></span><span>Self-directed execution, accuracy, follow-through</span></li>
               <li><span><strong>Languages</strong></span><span>English, Filipino</span></li>
@@ -1182,7 +1229,7 @@
           <h2 class="section-title">Let's Streamline Your Operations</h2>
         </div>
         <p class="section-sub">
-          Looking for reliable virtual assistance across daily operations, CRM/email workflows, e-commerce, or WordPress/Kajabi support? Reach out directly.
+          Looking for reliable virtual assistance across daily operations, CRM/email workflows, e-commerce, or WordPress/Kajabi support? Leave a message below.
         </p>
       </div>
 
@@ -1191,9 +1238,9 @@
           <div class="contact-row">
             <div>
               <div class="contact-label">Email</div>
-              <div class="contact-val">darlenecamo@gmail.com</div>
+              <div class="contact-val">darlenecamoava@gmail.com</div>
             </div>
-            <button class="copy-mini" type="button" onclick="copyToClipboard('darlenecamo@gmail.com', 'Email copied!')">Copy</button>
+            <button class="copy-mini" type="button" onclick="copyToClipboard('darlenecamoava@gmail.com', 'Email copied!')">Copy</button>
           </div>
 
           <div class="contact-row">
@@ -1207,28 +1254,53 @@
           <div class="contact-row">
             <div>
               <div class="contact-label">Location</div>
-              <div class="contact-val">Lobo, Batangas, Philippines</div>
+              <div class="contact-val">Batangas, Philippines</div>
             </div>
             <span class="mono-tag">Remote</span>
           </div>
         </div>
 
         <div class="contact-card contact-form-col">
-          <form id="contactForm">
+          <form id="contactForm" action="https://formsubmit.co/ajax/darlenecamoava@gmail.com" method="POST">
+            <input type="hidden" name="_subject" value="New Portfolio Inquiry — Darlene Mae Camo">
+            <input type="hidden" name="_captcha" value="false">
+            <input type="hidden" name="_template" value="table">
+
             <div class="form-group">
               <label for="senderName">Your Name</label>
               <input id="senderName" name="name" type="text" class="form-control" placeholder="Jane Doe" required>
             </div>
+
             <div class="form-group">
               <label for="senderEmail">Your Email</label>
               <input id="senderEmail" name="email" type="email" class="form-control" placeholder="jane@company.com" required>
             </div>
+
             <div class="form-group">
-              <label for="senderMessage">How can I help?</label>
+              <label for="serviceType">Service Needed</label>
+              <select id="serviceType" name="service" class="form-control" required>
+                <option value="Operations & Administrative Support">Operations &amp; Administrative Support</option>
+                <option value="CRM, Email Marketing & Outreach (NetHunt / GMass)">CRM, Email Marketing &amp; Outreach (NetHunt / GMass)</option>
+                <option value="WordPress & Kajabi Asset Management">WordPress &amp; Kajabi Asset Management</option>
+                <option value="E-Commerce & Order Coordination">E-Commerce &amp; Order Coordination</option>
+                <option value="Creative & Graphic Production (Canva / Photoshop)">Creative &amp; Graphic Production (Canva / Photoshop)</option>
+                <option value="Ongoing Virtual Assistant Retainer / Other">Ongoing Virtual Assistant Retainer / Other</option>
+              </select>
+            </div>
+
+            <div class="form-group">
+              <label for="senderMessage">Project Details / Message</label>
               <textarea id="senderMessage" name="message" class="form-control" placeholder="Share a bit about your team, tools, and operational support needs..." required></textarea>
             </div>
-            <button type="submit" class="btn-primary" style="height:42px; padding:0 20px;">Send Message</button>
+
+            <button type="submit" id="submitBtn" class="btn-primary" style="height:42px; padding:0 20px;">Send Message</button>
           </form>
+
+          <div class="form-success-box" id="formSuccessBox" role="status" aria-live="polite">
+            <h4>Message Sent!</h4>
+            <p id="formSuccessText">Thank you for reaching out. Your inquiry has been delivered to Darlene's inbox (darlenecamoava@gmail.com).</p>
+            <button type="button" class="btn-secondary" id="resetFormBtn">Send Another Message</button>
+          </div>
         </div>
       </div>
     </div>
@@ -1437,7 +1509,7 @@
       clearTimeout(window.__toastTimer);
       window.__toastTimer = setTimeout(() => {
         toast.classList.remove("show");
-      }, 2800);
+      }, 3000);
     }
 
     function copyToClipboard(text, successMsg = "Copied to clipboard!") {
@@ -1465,7 +1537,7 @@
     }
 
     function copyResumeText() {
-      const summary = "Darlene Mae Camo | Senior Virtual Assistant | Operations & Administrative Support | 20+ years supporting founders & global teams across administrative operations, CRM (NetHunt, GMass), e-commerce, WordPress/Kajabi, and creative production (Canva, Photoshop). Contact: darlenecamo@gmail.com | +63 945 531 5208";
+      const summary = "Darlene Mae Camo | Senior Virtual Assistant | Operations & Administrative Support | 20+ years supporting founders & global teams across administrative operations, CRM (NetHunt, GMass), e-commerce, WordPress/Kajabi, and creative production (Canva, Photoshop). Contact: darlenecamoava@gmail.com | +63 945 531 5208";
       copyToClipboard(summary, "Professional summary copied to clipboard!");
     }
 
@@ -1619,21 +1691,60 @@
       });
     });
 
-    // Contact form
+    // On-page Contact Form Submission (FormSubmit AJAX -> sends directly to darlenecamoava@gmail.com)
     const contactForm = document.getElementById("contactForm");
-    contactForm.addEventListener("submit", e => {
+    const submitBtn = document.getElementById("submitBtn");
+    const formSuccessBox = document.getElementById("formSuccessBox");
+    const formSuccessText = document.getElementById("formSuccessText");
+    const resetFormBtn = document.getElementById("resetFormBtn");
+
+    contactForm.addEventListener("submit", async e => {
       e.preventDefault();
       const name = document.getElementById("senderName").value.trim();
       const email = document.getElementById("senderEmail").value.trim();
+      const service = document.getElementById("serviceType").value;
       const msg = document.getElementById("senderMessage").value.trim();
-      const subject = encodeURIComponent(`Portfolio Inquiry from ${name}`);
-      const body = encodeURIComponent(`Name: ${name}
-Email: ${email}
 
-Message:
-${msg}`);
-      window.location.href = `mailto:darlenecamo@gmail.com?subject=${subject}&body=${body}`;
-      showToast("Opening your email client to send your message...");
+      submitBtn.disabled = true;
+      submitBtn.textContent = "Sending...";
+
+      try {
+        const response = await fetch("https://formsubmit.co/ajax/darlenecamoava@gmail.com", {
+          method: "POST",
+          headers: {
+            "Content-Type": "application/json",
+            "Accept": "application/json"
+          },
+          body: JSON.stringify({
+            name: name,
+            email: email,
+            service: service,
+            message: msg,
+            _subject: `Portfolio Inquiry (${service}) from ${name}`,
+            _template: "table"
+          })
+        });
+
+        if (response.ok) {
+          contactForm.style.display = "none";
+          formSuccessText.textContent = `Thank you, ${name}! Your inquiry regarding "${service}" has been sent directly to Darlene's inbox.`;
+          formSuccessBox.classList.add("visible");
+          contactForm.reset();
+          showToast("Message sent successfully!");
+        } else {
+          throw new Error("Submission failed");
+        }
+      } catch (err) {
+        showToast("Could not send right now. Please email darlenecamoava@gmail.com directly.");
+      } finally {
+        submitBtn.disabled = false;
+        submitBtn.textContent = "Send Message";
+      }
+    });
+
+    resetFormBtn.addEventListener("click", () => {
+      formSuccessBox.classList.remove("visible");
+      contactForm.style.display = "block";
     });
 
     // Year
