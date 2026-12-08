@@ -1,0 +1,1005 @@
+<!DOCTYPE html>
+<html lang="en" class="scroll-smooth">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Darlene Mae Camo | Senior Virtual Assistant &amp; Operations</title>
+    <!-- Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <!-- Google Fonts: Inter & Plus Jakarta Sans for refined editorial typography -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=Plus+Jakarta+Sans:wght@600;700;800&display=swap" rel="stylesheet">
+    <!-- Lucide Icons -->
+    <script src="https://unpkg.com/lucide@latest"></script>
+    
+    <script>
+        tailwind.config = {
+            darkMode: 'class',
+            theme: {
+                extend: {
+                    fontFamily: {
+                        sans: ['Inter', 'sans-serif'],
+                        display: ['Plus Jakarta Sans', 'sans-serif'],
+                    },
+                    colors: {
+                        editorial: {
+                            light: '#FAF9F6',
+                            lightCard: '#FFFFFF',
+                            dark: '#0F1115',
+                            darkCard: '#171A21',
+                            accent: '#2563EB', // Crisp royal blue
+                            accentDark: '#60A5FA',
+                        }
+                    }
+                }
+            }
+        }
+    </script>
+    <style>
+        /* Custom subtle animations & scrollbar */
+        @keyframes fadeInUp {
+            from {
+                opacity: 0;
+                transform: translateY(16px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+        .animate-fade-in-up {
+            animation: fadeInUp 0.6s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+        }
+        .delay-100 { animation-delay: 0.1s; }
+        .delay-200 { animation-delay: 0.2s; }
+        .delay-300 { animation-delay: 0.3s; }
+
+        /* Print styles for CV export */
+        @media print {
+            body {
+                background: white !important;
+                color: black !important;
+            }
+            .no-print {
+                display: none !important;
+            }
+            #resume {
+                padding-top: 0 !important;
+            }
+        }
+    </style>
+</head>
+<body class="bg-editorial-light text-slate-800 dark:bg-editorial-dark dark:text-slate-200 transition-colors duration-300 antialiased selection:bg-blue-600 selection:text-white">
+
+    <!-- Toast Notification Box (Replaces alert()) -->
+    <div id="toast" class="fixed bottom-6 right-6 z-50 transform translate-y-24 opacity-0 transition-all duration-300 pointer-events-none no-print">
+        <div class="bg-slate-900 dark:bg-white text-white dark:text-slate-900 px-5 py-3.5 rounded-2xl shadow-xl flex items-center gap-3 border border-slate-700/50 dark:border-slate-200">
+            <i data-lucide="check-circle-2" class="w-5 h-5 text-emerald-400 dark:text-emerald-600 shrink-0"></i>
+            <span id="toast-message" class="text-sm font-medium">Action completed!</span>
+        </div>
+    </div>
+
+    <!-- Navigation Bar -->
+    <header class="sticky top-0 z-40 backdrop-blur-md bg-editorial-light/85 dark:bg-editorial-dark/85 border-b border-slate-200/70 dark:border-slate-800/80 transition-colors duration-300 no-print">
+        <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 h-16 flex items-center justify-between">
+            <!-- Brand / Monogram -->
+            <a href="#" class="flex items-center gap-2.5 group">
+                <div class="w-9 h-9 rounded-xl bg-slate-900 dark:bg-white text-white dark:text-slate-900 font-display font-bold text-sm flex items-center justify-center tracking-tight group-hover:scale-105 transition-transform">
+                    DC
+                </div>
+                <span class="font-display font-bold text-base tracking-tight text-slate-900 dark:text-white">Darlene Camo</span>
+            </a>
+
+            <!-- Desktop Navigation -->
+            <nav class="hidden md:flex items-center gap-8 text-sm font-medium text-slate-600 dark:text-slate-300">
+                <a href="#about" class="hover:text-blue-600 dark:hover:text-blue-400 transition-colors">Overview</a>
+                <a href="#portfolio" class="hover:text-blue-600 dark:hover:text-blue-400 transition-colors">Portfolio</a>
+                <a href="#resume" class="hover:text-blue-600 dark:hover:text-blue-400 transition-colors">Experience & CV</a>
+                <a href="#contact" class="hover:text-blue-600 dark:hover:text-blue-400 transition-colors">Contact</a>
+            </nav>
+
+            <!-- Controls: Theme Toggle & Mobile Menu -->
+            <div class="flex items-center gap-2">
+                <button id="theme-toggle" aria-label="Toggle Dark Mode" class="p-2.5 rounded-xl bg-white dark:bg-editorial-darkCard border border-slate-200 dark:border-slate-800 text-slate-700 dark:text-slate-300 hover:border-slate-300 dark:hover:border-slate-700 transition-all shadow-sm">
+                    <i data-lucide="moon" class="w-4 h-4 block dark:hidden"></i>
+                    <i data-lucide="sun" class="w-4 h-4 hidden dark:block text-amber-400"></i>
+                </button>
+                <button id="mobile-menu-btn" aria-label="Open Navigation Menu" class="md:hidden p-2.5 rounded-xl bg-white dark:bg-editorial-darkCard border border-slate-200 dark:border-slate-800 text-slate-700 dark:text-slate-300">
+                    <i data-lucide="menu" class="w-5 h-5"></i>
+                </button>
+            </div>
+        </div>
+
+        <!-- Mobile Dropdown Menu -->
+        <div id="mobile-menu" class="hidden md:hidden border-t border-slate-200 dark:border-slate-800 bg-editorial-light dark:bg-editorial-dark px-4 pt-3 pb-5 space-y-2">
+            <a href="#about" class="block px-3 py-2.5 rounded-xl text-sm font-medium hover:bg-slate-200/50 dark:hover:bg-slate-800/50">Overview</a>
+            <a href="#portfolio" class="block px-3 py-2.5 rounded-xl text-sm font-medium hover:bg-slate-200/50 dark:hover:bg-slate-800/50">Portfolio</a>
+            <a href="#resume" class="block px-3 py-2.5 rounded-xl text-sm font-medium hover:bg-slate-200/50 dark:hover:bg-slate-800/50">Experience & CV</a>
+            <a href="#contact" class="block px-3 py-2.5 rounded-xl text-sm font-medium hover:bg-slate-200/50 dark:hover:bg-slate-800/50">Contact</a>
+        </div>
+    </header>
+
+    <!-- Main Content -->
+    <main>
+        <!-- HERO SECTION -->
+        <section id="about" class="pt-14 pb-20 sm:pt-20 sm:pb-28 px-4 sm:px-6 lg:px-8 max-w-6xl mx-auto">
+            <div class="grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-12 items-center">
+                <!-- Left Column: Bio & CTAs -->
+                <div class="lg:col-span-7 space-y-6 animate-fade-in-up">
+                    <!-- Availability Badge -->
+                    <div class="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-emerald-500/10 border border-emerald-500/20 text-emerald-700 dark:text-emerald-400 text-xs font-semibold tracking-wide">
+                        <span class="w-2 h-2 rounded-full bg-emerald-500 animate-pulse"></span>
+                        Available for Remote Operations &amp; Virtual Assistant Roles (US / EU / Global)
+                    </div>
+
+                    <h1 class="font-display text-4xl sm:text-5xl lg:text-6xl font-extrabold tracking-tight text-slate-900 dark:text-white leading-[1.12]">
+                        Darlene Mae Camo
+                    </h1>
+                    
+                    <p class="text-lg sm:text-xl font-medium text-blue-600 dark:text-blue-400">
+                        Senior Virtual Assistant | Operations &amp; Administrative Support
+                    </p>
+
+                    <p class="text-base sm:text-lg text-slate-600 dark:text-slate-300 leading-relaxed max-w-2xl">
+                        Proactive, highly organized Senior Virtual Assistant with <strong>20+ years of experience</strong> supporting founders, business owners, and international teams across administrative operations, CRM management, e-commerce workflows, creative production, and client communications. Proven track record in managing shifting priorities, following up on details without reminders, and keeping daily operations running smoothly.
+                    </p>
+
+                    <!-- Action Buttons -->
+                    <div class="flex flex-wrap items-center gap-3.5 pt-2 no-print">
+                        <a href="#portfolio" class="inline-flex items-center justify-center gap-2 px-6 py-3.5 rounded-2xl bg-slate-900 dark:bg-white text-white dark:text-slate-900 font-semibold text-sm hover:opacity-90 transition-all shadow-sm">
+                            <span>View Projects</span>
+                            <i data-lucide="arrow-down-right" class="w-4 h-4"></i>
+                        </a>
+                        <button onclick="triggerPrintCV()" class="inline-flex items-center justify-center gap-2 px-6 py-3.5 rounded-2xl bg-white dark:bg-editorial-darkCard text-slate-900 dark:text-white border border-slate-200 dark:border-slate-700 font-semibold text-sm hover:border-slate-400 dark:hover:border-slate-500 transition-all shadow-sm">
+                            <i data-lucide="download" class="w-4 h-4"></i>
+                            <span>Download / Print CV</span>
+                        </button>
+                    </div>
+
+                    <!-- Operational Reliability Strip -->
+                    <div class="pt-4 grid grid-cols-2 sm:grid-cols-3 gap-4 border-t border-slate-200/80 dark:border-slate-800/80 text-xs text-slate-500 dark:text-slate-400">
+                        <div class="flex items-center gap-2">
+                            <i data-lucide="globe" class="w-4 h-4 text-blue-600 dark:text-blue-400 shrink-0"></i>
+                            <span>US / EU / Global Operations</span>
+                        </div>
+                        <div class="flex items-center gap-2">
+                            <i data-lucide="wifi" class="w-4 h-4 text-blue-600 dark:text-blue-400 shrink-0"></i>
+                            <span>High-Speed Fiber + SIM &amp; UPS</span>
+                        </div>
+                        <div class="flex items-center gap-2 col-span-2 sm:col-span-1">
+                            <i data-lucide="shield-check" class="w-4 h-4 text-blue-600 dark:text-blue-400 shrink-0"></i>
+                            <span>20+ Yrs Admin &amp; Ops Reliability</span>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Right Column: Editorial Profile Card -->
+                <div class="lg:col-span-5 animate-fade-in-up delay-100">
+                    <div class="bg-white dark:bg-editorial-darkCard rounded-3xl p-6 sm:p-7 border border-slate-200/80 dark:border-slate-800 shadow-sm space-y-6">
+                        <div class="flex items-center gap-4">
+                            <!-- Monogram Avatar with Fallback -->
+                            <div class="w-16 h-16 rounded-2xl bg-gradient-to-br from-blue-600 to-indigo-700 text-white font-display font-bold text-2xl flex items-center justify-center shrink-0 shadow-inner">
+                                DC
+                            </div>
+                            <div>
+                                <h2 class="font-display font-bold text-lg text-slate-900 dark:text-white">Operations Snapshot</h2>
+                                <p class="text-sm text-slate-500 dark:text-slate-400 flex items-center gap-1.5 mt-0.5">
+                                    <i data-lucide="map-pin" class="w-3.5 h-3.5"></i> Lobo, Batangas, Philippines (Remote)
+                                </p>
+                            </div>
+                        </div>
+
+                        <!-- Key Metrics -->
+                        <div class="grid grid-cols-3 gap-3">
+                            <div class="p-3.5 rounded-2xl bg-slate-50 dark:bg-slate-800/50 text-center">
+                                <div class="font-display font-bold text-xl text-slate-900 dark:text-white">20+</div>
+                                <div class="text-[11px] font-medium text-slate-500 dark:text-slate-400 mt-0.5">Years Exp.</div>
+                            </div>
+                            <div class="p-3.5 rounded-2xl bg-slate-50 dark:bg-slate-800/50 text-center">
+                                <div class="font-display font-bold text-xl text-slate-900 dark:text-white">15+</div>
+                                <div class="text-[11px] font-medium text-slate-500 dark:text-slate-400 mt-0.5">Tools Mastered</div>
+                            </div>
+                            <div class="p-3.5 rounded-2xl bg-slate-50 dark:bg-slate-800/50 text-center">
+                                <div class="font-display font-bold text-xl text-slate-900 dark:text-white">&lt;24h</div>
+                                <div class="text-[11px] font-medium text-slate-500 dark:text-slate-400 mt-0.5">Inbox SLA</div>
+                            </div>
+                        </div>
+
+                        <!-- Core Stack Pills -->
+                        <div class="space-y-2.5">
+                            <p class="text-xs font-semibold uppercase tracking-wider text-slate-400">Primary Platforms</p>
+                            <div class="flex flex-wrap gap-2">
+                                <span class="px-3 py-1 rounded-xl text-xs font-medium bg-slate-100 dark:bg-slate-800 text-slate-700 dark:text-slate-300">Google Workspace</span>
+                                <span class="px-3 py-1 rounded-xl text-xs font-medium bg-slate-100 dark:bg-slate-800 text-slate-700 dark:text-slate-300">Microsoft Office</span>
+                                <span class="px-3 py-1 rounded-xl text-xs font-medium bg-slate-100 dark:bg-slate-800 text-slate-700 dark:text-slate-300">NetHunt CRM &amp; GMass</span>
+                                <span class="px-3 py-1 rounded-xl text-xs font-medium bg-slate-100 dark:bg-slate-800 text-slate-700 dark:text-slate-300">Canva &amp; Photoshop</span>
+                                <span class="px-3 py-1 rounded-xl text-xs font-medium bg-slate-100 dark:bg-slate-800 text-slate-700 dark:text-slate-300">Keepa &amp; Helium 10</span>
+                                <span class="px-3 py-1 rounded-xl text-xs font-medium bg-slate-100 dark:bg-slate-800 text-slate-700 dark:text-slate-300">Shopify &amp; Amazon</span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- PORTFOLIO SECTION -->
+        <section id="portfolio" class="py-20 px-4 sm:px-6 lg:px-8 max-w-6xl mx-auto border-t border-slate-200/70 dark:border-slate-800/80">
+            <div class="flex flex-col md:flex-row md:items-end justify-between gap-6 mb-10">
+                <div>
+                    <p class="text-xs font-bold uppercase tracking-widest text-blue-600 dark:text-blue-400 mb-2">Selected Work & Case Studies</p>
+                    <h2 class="font-display text-3xl sm:text-4xl font-bold text-slate-900 dark:text-white tracking-tight">Operations & Creative Portfolio</h2>
+                </div>
+
+                <!-- Filter Buttons -->
+                <div id="portfolio-filters" class="flex flex-wrap gap-2 no-print" role="tablist" aria-label="Portfolio Categories">
+                    <button data-filter="all" class="filter-btn active px-4 py-2 rounded-xl text-xs sm:text-sm font-semibold bg-slate-900 dark:bg-white text-white dark:text-slate-900 transition-all">
+                        All Work
+                    </button>
+                    <button data-filter="executive" class="filter-btn px-4 py-2 rounded-xl text-xs sm:text-sm font-semibold bg-white dark:bg-editorial-darkCard text-slate-600 dark:text-slate-300 border border-slate-200 dark:border-slate-800 hover:border-slate-300 dark:hover:border-slate-700 transition-all">
+                        Executive & Travel
+                    </button>
+                    <button data-filter="operations" class="filter-btn px-4 py-2 rounded-xl text-xs sm:text-sm font-semibold bg-white dark:bg-editorial-darkCard text-slate-600 dark:text-slate-300 border border-slate-200 dark:border-slate-800 hover:border-slate-300 dark:hover:border-slate-700 transition-all">
+                        CRM & E-Commerce
+                    </button>
+                    <button data-filter="creative" class="filter-btn px-4 py-2 rounded-xl text-xs sm:text-sm font-semibold bg-white dark:bg-editorial-darkCard text-slate-600 dark:text-slate-300 border border-slate-200 dark:border-slate-800 hover:border-slate-300 dark:hover:border-slate-700 transition-all">
+                        Creative & Media
+                    </button>
+                </div>
+            </div>
+
+            <!-- Portfolio Grid (Populated via JS for clean interactivity) -->
+            <div id="portfolio-grid" class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
+                <!-- Cards injected dynamically -->
+            </div>
+        </section>
+
+        <!-- INTERACTIVE CV / RESUME SECTION -->
+        <section id="resume" class="py-20 px-4 sm:px-6 lg:px-8 max-w-6xl mx-auto border-t border-slate-200/70 dark:border-slate-800/80">
+            <div class="flex flex-col sm:flex-row sm:items-end justify-between gap-4 mb-10">
+                <div>
+                    <p class="text-xs font-bold uppercase tracking-widest text-blue-600 dark:text-blue-400 mb-2">Curriculum Vitae</p>
+                    <h2 class="font-display text-3xl sm:text-4xl font-bold text-slate-900 dark:text-white tracking-tight">Experience, Skills & Background</h2>
+                </div>
+                <div class="flex items-center gap-2 no-print">
+                    <button onclick="copyResumeText()" class="inline-flex items-center gap-2 px-4 py-2.5 rounded-xl bg-white dark:bg-editorial-darkCard border border-slate-200 dark:border-slate-800 text-xs sm:text-sm font-semibold hover:border-slate-300 dark:hover:border-slate-700 transition-all">
+                        <i data-lucide="copy" class="w-4 h-4"></i>
+                        <span>Copy Summary</span>
+                    </button>
+                    <button onclick="triggerPrintCV()" class="inline-flex items-center gap-2 px-4 py-2.5 rounded-xl bg-blue-600 text-white text-xs sm:text-sm font-semibold hover:bg-blue-700 transition-all">
+                        <i data-lucide="printer" class="w-4 h-4"></i>
+                        <span>Save PDF</span>
+                    </button>
+                </div>
+            </div>
+
+            <!-- Interactive CV Tabs (Mobile/Desktop Switcher) -->
+            <div class="flex gap-2 mb-8 border-b border-slate-200 dark:border-slate-800 pb-3 overflow-x-auto no-print">
+                <button onclick="switchCvTab('experience')" id="tab-experience" class="cv-tab px-4 py-2 rounded-xl text-sm font-semibold bg-slate-900 dark:bg-white text-white dark:text-slate-900 transition-all shrink-0">
+                    Work Experience
+                </button>
+                <button onclick="switchCvTab('skills')" id="tab-skills" class="cv-tab px-4 py-2 rounded-xl text-sm font-semibold text-slate-600 dark:text-slate-400 hover:bg-slate-100 dark:hover:bg-slate-800 transition-all shrink-0">
+                    Categorized Skills &amp; Tools
+                </button>
+                <button onclick="switchCvTab('education')" id="tab-education" class="cv-tab px-4 py-2 rounded-xl text-sm font-semibold text-slate-600 dark:text-slate-400 hover:bg-slate-100 dark:hover:bg-slate-800 transition-all shrink-0">
+                    Setup &amp; References
+                </button>
+            </div>
+
+            <!-- TAB 1: WORK EXPERIENCE TIMELINE -->
+            <div id="panel-experience" class="cv-panel space-y-6">
+                <div class="relative border-l-2 border-slate-200 dark:border-slate-800 ml-3 sm:ml-4 space-y-8 pl-6 sm:pl-8">
+                    
+                    <!-- Role 1: Sentinel Data Retrieval, LLC -->
+                    <article class="relative bg-white dark:bg-editorial-darkCard p-6 rounded-3xl border border-slate-200/80 dark:border-slate-800 shadow-sm">
+                        <span class="absolute -left-[33px] sm:-left-[41px] top-7 w-4 h-4 rounded-full bg-blue-600 ring-4 ring-editorial-light dark:ring-editorial-dark"></span>
+                        <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-2 mb-3">
+                            <div>
+                                <h3 class="font-display font-bold text-lg text-slate-900 dark:text-white">Digital Operations &amp; General Virtual Assistant</h3>
+                                <p class="text-sm font-semibold text-blue-600 dark:text-blue-400">Sentinel Data Retrieval, LLC</p>
+                            </div>
+                            <span class="inline-flex items-center px-3 py-1 rounded-xl text-xs font-semibold bg-slate-100 dark:bg-slate-800 text-slate-600 dark:text-slate-300 self-start">
+                                Apr 2020 – Present
+                            </span>
+                        </div>
+                        <ul class="space-y-2 text-sm text-slate-600 dark:text-slate-300 list-disc list-inside">
+                            <li>Handle day-to-day operational responsibilities and provide ongoing administrative and virtual assistance.</li>
+                            <li>Manage email communications and business information using email and CRM tools, including GMass and NetHunt.</li>
+                            <li>Conduct detailed online research, background checks, and court record searches.</li>
+                            <li>Draft proposed services for prospective clients and keep clients informed about the progress of their orders.</li>
+                            <li>Communicate with vendors to inquire about the status of ongoing orders and follow up on outstanding information.</li>
+                            <li>Coordinate digital operations and maintain multiple ongoing tasks while working independently.</li>
+                            <li>Support marketing and business operations through newsletter drafting, podcast scheduling, social media coordination, and email marketing.</li>
+                            <li>Manage and optimize WordPress websites and Kajabi digital assets, including landing pages, courses, products, and checkout workflows.</li>
+                        </ul>
+                    </article>
+
+                    <!-- Role 2: FBA Haven, LLC -->
+                    <article class="relative bg-white dark:bg-editorial-darkCard p-6 rounded-3xl border border-slate-200/80 dark:border-slate-800 shadow-sm">
+                        <span class="absolute -left-[33px] sm:-left-[41px] top-7 w-4 h-4 rounded-full bg-slate-400 dark:bg-slate-600 ring-4 ring-editorial-light dark:ring-editorial-dark"></span>
+                        <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-2 mb-3">
+                            <div>
+                                <h3 class="font-display font-bold text-lg text-slate-900 dark:text-white">Amazon Virtual Assistant</h3>
+                                <p class="text-sm font-semibold text-blue-600 dark:text-blue-400">FBA Haven, LLC</p>
+                            </div>
+                            <span class="inline-flex items-center px-3 py-1 rounded-xl text-xs font-semibold bg-slate-100 dark:bg-slate-800 text-slate-600 dark:text-slate-300 self-start">
+                                Mar 2024 – Dec 2025
+                            </span>
+                        </div>
+                        <ul class="space-y-2 text-sm text-slate-600 dark:text-slate-300 list-disc list-inside">
+                            <li>Conducted product and market research using <strong>Keepa, Jungle Scout, and Helium 10</strong>.</li>
+                            <li>Managed inventory and prepared inventory reports with consistent accuracy.</li>
+                            <li>Performed competitive analysis and keyword research to support listing performance.</li>
+                            <li>Supported Voice of the Customer activities, basic photo/video editing, and multiple research and administrative tasks per client requirements.</li>
+                        </ul>
+                    </article>
+
+                    <!-- Role 3: Orinoco Enterprises, LLC -->
+                    <article class="relative bg-white dark:bg-editorial-darkCard p-6 rounded-3xl border border-slate-200/80 dark:border-slate-800 shadow-sm">
+                        <span class="absolute -left-[33px] sm:-left-[41px] top-7 w-4 h-4 rounded-full bg-slate-400 dark:bg-slate-600 ring-4 ring-editorial-light dark:ring-editorial-dark"></span>
+                        <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-2 mb-3">
+                            <div>
+                                <h3 class="font-display font-bold text-lg text-slate-900 dark:text-white">Amazon Virtual Assistant</h3>
+                                <p class="text-sm font-semibold text-blue-600 dark:text-blue-400">Orinoco Enterprises, LLC</p>
+                            </div>
+                            <span class="inline-flex items-center px-3 py-1 rounded-xl text-xs font-semibold bg-slate-100 dark:bg-slate-800 text-slate-600 dark:text-slate-300 self-start">
+                                Apr 2020 – Jun 2023
+                            </span>
+                        </div>
+                        <ul class="space-y-2 text-sm text-slate-600 dark:text-slate-300 list-disc list-inside">
+                            <li>Supported Amazon e-commerce operations and ongoing administrative requirements.</li>
+                            <li>Managed product and inventory-related information across active catalogs.</li>
+                            <li>Conducted product research and competitive analysis to inform sourcing and operational decisions.</li>
+                            <li>Assisted with digital operations, content-related tasks, and ongoing client business processes.</li>
+                        </ul>
+                    </article>
+
+                    <!-- Role 4: Magic -->
+                    <article class="relative bg-white dark:bg-editorial-darkCard p-6 rounded-3xl border border-slate-200/80 dark:border-slate-800 shadow-sm">
+                        <span class="absolute -left-[33px] sm:-left-[41px] top-7 w-4 h-4 rounded-full bg-slate-400 dark:bg-slate-600 ring-4 ring-editorial-light dark:ring-editorial-dark"></span>
+                        <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-2 mb-3">
+                            <div>
+                                <h3 class="font-display font-bold text-lg text-slate-900 dark:text-white">Creative Solutions Specialist</h3>
+                                <p class="text-sm font-semibold text-blue-600 dark:text-blue-400">Magic</p>
+                            </div>
+                            <span class="inline-flex items-center px-3 py-1 rounded-xl text-xs font-semibold bg-slate-100 dark:bg-slate-800 text-slate-600 dark:text-slate-300 self-start">
+                                Mar 2020 – Jun 2020
+                            </span>
+                        </div>
+                        <ul class="space-y-2 text-sm text-slate-600 dark:text-slate-300 list-disc list-inside">
+                            <li>Coordinated flight bookings, research, and logistics for time-sensitive client requests across varying schedules.</li>
+                            <li>Handled incoming and outgoing communications efficiently while gathering missing details and seeing tasks through to completion.</li>
+                        </ul>
+                    </article>
+
+                    <!-- Role 5: Tri-Sun Sdn. Bhd. -->
+                    <article class="relative bg-white dark:bg-editorial-darkCard p-6 rounded-3xl border border-slate-200/80 dark:border-slate-800 shadow-sm">
+                        <span class="absolute -left-[33px] sm:-left-[41px] top-7 w-4 h-4 rounded-full bg-slate-400 dark:bg-slate-600 ring-4 ring-editorial-light dark:ring-editorial-dark"></span>
+                        <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-2 mb-3">
+                            <div>
+                                <h3 class="font-display font-bold text-lg text-slate-900 dark:text-white">Draftsman / Secretary</h3>
+                                <p class="text-sm font-semibold text-blue-600 dark:text-blue-400">Tri-Sun Sdn. Bhd.</p>
+                            </div>
+                            <span class="inline-flex items-center px-3 py-1 rounded-xl text-xs font-semibold bg-slate-100 dark:bg-slate-800 text-slate-600 dark:text-slate-300 self-start">
+                                Nov 2018 – Nov 2019
+                            </span>
+                        </div>
+                        <ul class="space-y-2 text-sm text-slate-600 dark:text-slate-300 list-disc list-inside">
+                            <li>Supported the <strong>CEO and CFO</strong> with daily administrative coordination, scheduling follow-ups, and stakeholder communication.</li>
+                            <li>Coordinated across clients, suppliers, and government sectors locally and internationally to keep requirements and timelines aligned.</li>
+                        </ul>
+                    </article>
+
+                    <!-- Role 6: FMM Dubai LLC -->
+                    <article class="relative bg-white dark:bg-editorial-darkCard p-6 rounded-3xl border border-slate-200/80 dark:border-slate-800 shadow-sm">
+                        <span class="absolute -left-[33px] sm:-left-[41px] top-7 w-4 h-4 rounded-full bg-slate-400 dark:bg-slate-600 ring-4 ring-editorial-light dark:ring-editorial-dark"></span>
+                        <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-2 mb-3">
+                            <div>
+                                <h3 class="font-display font-bold text-lg text-slate-900 dark:text-white">Executive / Administrative Coordinator</h3>
+                                <p class="text-sm font-semibold text-blue-600 dark:text-blue-400">FMM Dubai LLC</p>
+                            </div>
+                            <span class="inline-flex items-center px-3 py-1 rounded-xl text-xs font-semibold bg-slate-100 dark:bg-slate-800 text-slate-600 dark:text-slate-300 self-start">
+                                Mar 2017 – Jan 2018
+                            </span>
+                        </div>
+                        <ul class="space-y-2 text-sm text-slate-600 dark:text-slate-300 list-disc list-inside">
+                            <li>Provided executive administrative and day-to-day operations support in a fast-paced corporate environment.</li>
+                            <li>Coordinated executive calendars, client inquiries, vendor correspondence, and cross-border documentation with strict accuracy and discretion.</li>
+                            <li>Managed office records, scheduling logistics, and timely follow-ups across internal teams and external stakeholders.</li>
+                        </ul>
+                    </article>
+
+                    <!-- Role 7: Fashlink, LLC -->
+                    <article class="relative bg-white dark:bg-editorial-darkCard p-6 rounded-3xl border border-slate-200/80 dark:border-slate-800 shadow-sm">
+                        <span class="absolute -left-[33px] sm:-left-[41px] top-7 w-4 h-4 rounded-full bg-slate-400 dark:bg-slate-600 ring-4 ring-editorial-light dark:ring-editorial-dark"></span>
+                        <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-2 mb-3">
+                            <div>
+                                <h3 class="font-display font-bold text-lg text-slate-900 dark:text-white">Administrative &amp; E-Commerce Assistant</h3>
+                                <p class="text-sm font-semibold text-blue-600 dark:text-blue-400">Fashlink, LLC</p>
+                            </div>
+                            <span class="inline-flex items-center px-3 py-1 rounded-xl text-xs font-semibold bg-slate-100 dark:bg-slate-800 text-slate-600 dark:text-slate-300 self-start">
+                                Jul 2013 – Mar 2017
+                            </span>
+                        </div>
+                        <ul class="space-y-2 text-sm text-slate-600 dark:text-slate-300 list-disc list-inside">
+                            <li>Provided direct executive and administrative support to the <strong>Chairman and General Manager</strong>, managing inbox priorities, schedules, and sensitive information with discretion.</li>
+                            <li>Coordinated e-commerce operations, order tracking, stock/inventory reports, and follow-ups across internal teams, vendors, and customers.</li>
+                            <li>Maintained accurate operational documentation and ensured timely resolution of client and supplier inquiries.</li>
+                        </ul>
+                    </article>
+
+                    <!-- Role 8: TeleTech -->
+                    <article class="relative bg-white dark:bg-editorial-darkCard p-6 rounded-3xl border border-slate-200/80 dark:border-slate-800 shadow-sm">
+                        <span class="absolute -left-[33px] sm:-left-[41px] top-7 w-4 h-4 rounded-full bg-slate-400 dark:bg-slate-600 ring-4 ring-editorial-light dark:ring-editorial-dark"></span>
+                        <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-2 mb-3">
+                            <div>
+                                <h3 class="font-display font-bold text-lg text-slate-900 dark:text-white">Customer Service / Operations Representative</h3>
+                                <p class="text-sm font-semibold text-blue-600 dark:text-blue-400">TeleTech</p>
+                            </div>
+                            <span class="inline-flex items-center px-3 py-1 rounded-xl text-xs font-semibold bg-slate-100 dark:bg-slate-800 text-slate-600 dark:text-slate-300 self-start">
+                                Jun 2012 – Apr 2013
+                            </span>
+                        </div>
+                        <ul class="space-y-2 text-sm text-slate-600 dark:text-slate-300 list-disc list-inside">
+                            <li>Provided front-line customer and technical support for international accounts, resolving inquiries clearly and empathetically.</li>
+                            <li>Documented call outcomes, followed structured troubleshooting workflows, and met daily performance KPIs.</li>
+                        </ul>
+                    </article>
+
+                    <!-- Role 9: Firstsource -->
+                    <article class="relative bg-white dark:bg-editorial-darkCard p-6 rounded-3xl border border-slate-200/80 dark:border-slate-800 shadow-sm">
+                        <span class="absolute -left-[33px] sm:-left-[41px] top-7 w-4 h-4 rounded-full bg-slate-400 dark:bg-slate-600 ring-4 ring-editorial-light dark:ring-editorial-dark"></span>
+                        <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-2 mb-3">
+                            <div>
+                                <h3 class="font-display font-bold text-lg text-slate-900 dark:text-white">Customer Service / Operations Specialist</h3>
+                                <p class="text-sm font-semibold text-blue-600 dark:text-blue-400">Firstsource</p>
+                            </div>
+                            <span class="inline-flex items-center px-3 py-1 rounded-xl text-xs font-semibold bg-slate-100 dark:bg-slate-800 text-slate-600 dark:text-slate-300 self-start">
+                                Jul 2007 – Nov 2010
+                            </span>
+                        </div>
+                        <ul class="space-y-2 text-sm text-slate-600 dark:text-slate-300 list-disc list-inside">
+                            <li>Handled high-volume international customer communications, account inquiries, and transaction updates with high quality scores.</li>
+                            <li>Maintained strict data confidentiality and adherence to service-level response standards.</li>
+                        </ul>
+                    </article>
+
+                    <!-- Role 10: Sencor -->
+                    <article class="relative bg-white dark:bg-editorial-darkCard p-6 rounded-3xl border border-slate-200/80 dark:border-slate-800 shadow-sm">
+                        <span class="absolute -left-[33px] sm:-left-[41px] top-7 w-4 h-4 rounded-full bg-slate-400 dark:bg-slate-600 ring-4 ring-editorial-light dark:ring-editorial-dark"></span>
+                        <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-2 mb-3">
+                            <div>
+                                <h3 class="font-display font-bold text-lg text-slate-900 dark:text-white">Administrative / Operations Associate</h3>
+                                <p class="text-sm font-semibold text-blue-600 dark:text-blue-400">Sencor</p>
+                            </div>
+                            <span class="inline-flex items-center px-3 py-1 rounded-xl text-xs font-semibold bg-slate-100 dark:bg-slate-800 text-slate-600 dark:text-slate-300 self-start">
+                                Jul 2006 – Aug 2007
+                            </span>
+                        </div>
+                        <ul class="space-y-2 text-sm text-slate-600 dark:text-slate-300 list-disc list-inside">
+                            <li>Delivered responsive customer assistance, troubleshooting guidance, and administrative documentation across client accounts.</li>
+                            <li>Logged service tickets accurately and coordinated escalations to ensure timely issue resolution.</li>
+                        </ul>
+                    </article>
+
+                </div>
+            </div>
+
+            <!-- TAB 2: CATEGORIZED SKILLS -->
+            <div id="panel-skills" class="cv-panel hidden">
+                <div class="grid grid-cols-1 md:grid-cols-3 gap-6">
+                    <!-- Category 1 -->
+                    <div class="bg-white dark:bg-editorial-darkCard p-6 rounded-3xl border border-slate-200/80 dark:border-slate-800 space-y-4">
+                        <div class="w-10 h-10 rounded-2xl bg-blue-500/10 text-blue-600 dark:text-blue-400 flex items-center justify-center">
+                            <i data-lucide="calendar-check" class="w-5 h-5"></i>
+                        </div>
+                        <h3 class="font-display font-bold text-lg text-slate-900 dark:text-white">Executive Operations</h3>
+                        <ul class="space-y-2.5 text-sm text-slate-600 dark:text-slate-300">
+                            <li class="flex items-center gap-2"><i data-lucide="check" class="w-4 h-4 text-emerald-500 shrink-0"></i> Multi-Time Zone Calendar (U.S., EU &amp; ME)</li>
+                            <li class="flex items-center gap-2"><i data-lucide="check" class="w-4 h-4 text-emerald-500 shrink-0"></i> Daily Executive Briefings &amp; Check-Ins</li>
+                            <li class="flex items-center gap-2"><i data-lucide="check" class="w-4 h-4 text-emerald-500 shrink-0"></i> Inbox Management (Same-Day Turnaround)</li>
+                            <li class="flex items-center gap-2"><i data-lucide="check" class="w-4 h-4 text-emerald-500 shrink-0"></i> Travel &amp; Itinerary (Flexible Bookings)</li>
+                            <li class="flex items-center gap-2"><i data-lucide="check" class="w-4 h-4 text-emerald-500 shrink-0"></i> Task &amp; Priority Management</li>
+                        </ul>
+                    </div>
+
+                    <!-- Category 2 -->
+                    <div class="bg-white dark:bg-editorial-darkCard p-6 rounded-3xl border border-slate-200/80 dark:border-slate-800 space-y-4">
+                        <div class="w-10 h-10 rounded-2xl bg-indigo-500/10 text-indigo-600 dark:text-indigo-400 flex items-center justify-center">
+                            <i data-lucide="users" class="w-5 h-5"></i>
+                        </div>
+                        <h3 class="font-display font-bold text-lg text-slate-900 dark:text-white">Stakeholder Relations</h3>
+                        <ul class="space-y-2.5 text-sm text-slate-600 dark:text-slate-300">
+                            <li class="flex items-center gap-2"><i data-lucide="check" class="w-4 h-4 text-emerald-500 shrink-0"></i> External Partner, Donor &amp; Client Comms</li>
+                            <li class="flex items-center gap-2"><i data-lucide="check" class="w-4 h-4 text-emerald-500 shrink-0"></i> Last-Minute Rescheduling &amp; Tact</li>
+                            <li class="flex items-center gap-2"><i data-lucide="check" class="w-4 h-4 text-emerald-500 shrink-0"></i> Emotional Intelligence &amp; Boundaries</li>
+                            <li class="flex items-center gap-2"><i data-lucide="check" class="w-4 h-4 text-emerald-500 shrink-0"></i> Discretion &amp; Confidentiality</li>
+                            <li class="flex items-center gap-2"><i data-lucide="check" class="w-4 h-4 text-emerald-500 shrink-0"></i> Cross-Functional Team Support</li>
+                        </ul>
+                    </div>
+
+                    <!-- Category 3 -->
+                    <div class="bg-white dark:bg-editorial-darkCard p-6 rounded-3xl border border-slate-200/80 dark:border-slate-800 space-y-4">
+                        <div class="w-10 h-10 rounded-2xl bg-amber-500/10 text-amber-600 dark:text-amber-400 flex items-center justify-center">
+                            <i data-lucide="layers" class="w-5 h-5"></i>
+                        </div>
+                        <h3 class="font-display font-bold text-lg text-slate-900 dark:text-white">Tools &amp; Systems</h3>
+                        <ul class="space-y-2.5 text-sm text-slate-600 dark:text-slate-300">
+                            <li class="flex items-center gap-2"><i data-lucide="check" class="w-4 h-4 text-emerald-500 shrink-0"></i> Google Workspace &amp; Microsoft Office</li>
+                            <li class="flex items-center gap-2"><i data-lucide="check" class="w-4 h-4 text-emerald-500 shrink-0"></i> NetHunt CRM, GMass &amp; Zoom</li>
+                            <li class="flex items-center gap-2"><i data-lucide="check" class="w-4 h-4 text-emerald-500 shrink-0"></i> Canva &amp; Adobe Photoshop</li>
+                            <li class="flex items-center gap-2"><i data-lucide="check" class="w-4 h-4 text-emerald-500 shrink-0"></i> Keepa, Jungle Scout &amp; Helium 10</li>
+                            <li class="flex items-center gap-2"><i data-lucide="check" class="w-4 h-4 text-emerald-500 shrink-0"></i> Shopify, Amazon, WordPress &amp; Kajabi</li>
+                        </ul>
+                    </div>
+                </div>
+            </div>
+
+            <!-- TAB 3: EDUCATION & REFERENCES -->
+            <div id="panel-education" class="cv-panel hidden">
+                <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+                    <!-- Work Readiness & Background -->
+                    <div class="bg-white dark:bg-editorial-darkCard p-6 rounded-3xl border border-slate-200/80 dark:border-slate-800 space-y-4">
+                        <h3 class="font-display font-bold text-lg text-slate-900 dark:text-white flex items-center gap-2">
+                            <i data-lucide="award" class="w-5 h-5 text-blue-600 dark:text-blue-400"></i>
+                            Professional Foundations & Setup
+                        </h3>
+                        <div class="space-y-4 text-sm text-slate-600 dark:text-slate-300">
+                            <div class="p-4 rounded-2xl bg-slate-50 dark:bg-slate-800/50">
+                                <p class="font-semibold text-slate-900 dark:text-white">Technical & Design Foundations</p>
+                                <p class="text-xs text-slate-500 dark:text-slate-400 mt-1">Applied CAD drafting, data analysis, and visual design principles across corporate and remote digital operations.</p>
+                            </div>
+                            <div class="p-4 rounded-2xl bg-slate-50 dark:bg-slate-800/50">
+                                <p class="font-semibold text-slate-900 dark:text-white">Dedicated Remote Workstation (Philippines)</p>
+                                <p class="text-xs text-slate-500 dark:text-slate-400 mt-1">Primary high-speed fiber internet, secondary mobile hotspot/SIM failover, and uninterruptible power supply (UPS) ensuring zero downtime.</p>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Executive References -->
+                    <div class="bg-white dark:bg-editorial-darkCard p-6 rounded-3xl border border-slate-200/80 dark:border-slate-800 space-y-4">
+                        <h3 class="font-display font-bold text-lg text-slate-900 dark:text-white flex items-center gap-2">
+                            <i data-lucide="user-check" class="w-5 h-5 text-blue-600 dark:text-blue-400"></i>
+                            Executive References
+                        </h3>
+                        <div class="grid grid-cols-1 sm:grid-cols-2 gap-3 text-xs">
+                            <div class="p-3.5 rounded-2xl bg-slate-50 dark:bg-slate-800/50">
+                                <p class="font-bold text-slate-900 dark:text-white text-sm">Rachid Zahidi</p>
+                                <p class="text-blue-600 dark:text-blue-400 font-medium">CEO, Sentinel Data Retrieval LLC</p>
+                                <p class="text-slate-500 dark:text-slate-400 mt-1">(+1) 813-340-5073</p>
+                            </div>
+                            <div class="p-3.5 rounded-2xl bg-slate-50 dark:bg-slate-800/50">
+                                <p class="font-bold text-slate-900 dark:text-white text-sm">Lovella Padgett</p>
+                                <p class="text-blue-600 dark:text-blue-400 font-medium">Owner, FBA Haven LLC</p>
+                                <p class="text-slate-500 dark:text-slate-400 mt-1">(+1) 702-600-1066</p>
+                            </div>
+                            <div class="p-3.5 rounded-2xl bg-slate-50 dark:bg-slate-800/50">
+                                <p class="font-bold text-slate-900 dark:text-white text-sm">Mattias Herrera</p>
+                                <p class="text-blue-600 dark:text-blue-400 font-medium">Owner, Orinoco Enterprises LLC</p>
+                                <p class="text-slate-500 dark:text-slate-400 mt-1">(+1) 925-400-3956</p>
+                            </div>
+                            <div class="p-3.5 rounded-2xl bg-slate-50 dark:bg-slate-800/50">
+                                <p class="font-bold text-slate-900 dark:text-white text-sm">Miguel Herrera</p>
+                                <p class="text-blue-600 dark:text-blue-400 font-medium">Owner, Orinoco Enterprises LLC</p>
+                                <p class="text-slate-500 dark:text-slate-400 mt-1">(+1) 513-884-3364</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- CONTACT SECTION -->
+        <section id="contact" class="py-20 px-4 sm:px-6 lg:px-8 max-w-6xl mx-auto border-t border-slate-200/70 dark:border-slate-800/80 no-print">
+            <div class="grid grid-cols-1 lg:grid-cols-12 gap-10">
+                <!-- Contact Details -->
+                <div class="lg:col-span-5 space-y-6">
+                    <div>
+                        <p class="text-xs font-bold uppercase tracking-widest text-blue-600 dark:text-blue-400 mb-2">Get In Touch</p>
+                        <h2 class="font-display text-3xl sm:text-4xl font-bold text-slate-900 dark:text-white tracking-tight">Let’s Keep Your Operations Running Smoothly</h2>
+                    </div>
+                    <p class="text-sm sm:text-base text-slate-600 dark:text-slate-300 leading-relaxed">
+                        Looking for a reliable Executive Assistant or Operations Virtual Assistant aligned with U.S. or international hours? Reach out directly or send a quick message below.
+                    </p>
+
+                    <div class="space-y-3 pt-2">
+                        <!-- Email Copy Card -->
+                        <div class="flex items-center justify-between p-4 rounded-2xl bg-white dark:bg-editorial-darkCard border border-slate-200/80 dark:border-slate-800">
+                            <div class="flex items-center gap-3">
+                                <div class="w-10 h-10 rounded-xl bg-blue-500/10 text-blue-600 dark:text-blue-400 flex items-center justify-center">
+                                    <i data-lucide="mail" class="w-5 h-5"></i>
+                                </div>
+                                <div>
+                                    <p class="text-xs text-slate-500 dark:text-slate-400">Direct Email</p>
+                                    <p class="text-sm font-semibold text-slate-900 dark:text-white">darlenecamoava@gmail.com</p>
+                                </div>
+                            </div>
+                            <button onclick="copyToClipboard('darlenecamoava@gmail.com', 'Email address copied!')" class="p-2.5 rounded-xl hover:bg-slate-100 dark:hover:bg-slate-800 text-slate-500 transition-colors" title="Copy Email">
+                                <i data-lucide="copy" class="w-4 h-4"></i>
+                            </button>
+                        </div>
+
+                        <!-- Phone / WhatsApp Copy Card -->
+                        <div class="flex items-center justify-between p-4 rounded-2xl bg-white dark:bg-editorial-darkCard border border-slate-200/80 dark:border-slate-800">
+                            <div class="flex items-center gap-3">
+                                <div class="w-10 h-10 rounded-xl bg-emerald-500/10 text-emerald-600 dark:text-emerald-400 flex items-center justify-center">
+                                    <i data-lucide="phone" class="w-5 h-5"></i>
+                                </div>
+                                <div>
+                                    <p class="text-xs text-slate-500 dark:text-slate-400">Phone / WhatsApp / Viber</p>
+                                    <p class="text-sm font-semibold text-slate-900 dark:text-white">+63 945 531 5208</p>
+                                </div>
+                            </div>
+                            <button onclick="copyToClipboard('+639455315208', 'Phone number copied!')" class="p-2.5 rounded-xl hover:bg-slate-100 dark:hover:bg-slate-800 text-slate-500 transition-colors" title="Copy Phone">
+                                <i data-lucide="copy" class="w-4 h-4"></i>
+                            </button>
+                        </div>
+                    </div>
+
+                    <!-- Social & Portfolio Links -->
+                    <div class="flex items-center gap-3 pt-2">
+                        <a href="mailto:darlenecamoava@gmail.com" class="px-4 py-2.5 rounded-xl bg-white dark:bg-editorial-darkCard border border-slate-200 dark:border-slate-800 text-xs font-semibold text-slate-700 dark:text-slate-300 hover:border-blue-500 transition-all flex items-center gap-2">
+                            <i data-lucide="send" class="w-3.5 h-3.5"></i> Email Client
+                        </a>
+                        <a href="#resume" class="px-4 py-2.5 rounded-xl bg-white dark:bg-editorial-darkCard border border-slate-200 dark:border-slate-800 text-xs font-semibold text-slate-700 dark:text-slate-300 hover:border-blue-500 transition-all flex items-center gap-2">
+                            <i data-lucide="file-text" class="w-3.5 h-3.5"></i> View Full CV
+                        </a>
+                    </div>
+                </div>
+
+                <!-- Interactive Contact Form -->
+                <div class="lg:col-span-7">
+                    <form id="contact-form" class="bg-white dark:bg-editorial-darkCard p-6 sm:p-8 rounded-3xl border border-slate-200/80 dark:border-slate-800 shadow-sm space-y-5">
+                        <div class="grid grid-cols-1 sm:grid-cols-2 gap-5">
+                            <div>
+                                <label for="sender-name" class="block text-xs font-semibold uppercase tracking-wider text-slate-500 dark:text-slate-400 mb-2">Your Name *</label>
+                                <input type="text" id="sender-name" required placeholder="Jane Doe" class="w-full px-4 py-3 rounded-2xl bg-slate-50 dark:bg-slate-800/60 border border-slate-200 dark:border-slate-700 text-sm text-slate-900 dark:text-white focus:outline-none focus:ring-2 focus:ring-blue-600">
+                            </div>
+                            <div>
+                                <label for="sender-email" class="block text-xs font-semibold uppercase tracking-wider text-slate-500 dark:text-slate-400 mb-2">Work Email *</label>
+                                <input type="email" id="sender-email" required placeholder="jane@company.com" class="w-full px-4 py-3 rounded-2xl bg-slate-50 dark:bg-slate-800/60 border border-slate-200 dark:border-slate-700 text-sm text-slate-900 dark:text-white focus:outline-none focus:ring-2 focus:ring-blue-600">
+                            </div>
+                        </div>
+
+                        <div>
+                            <label for="inquiry-type" class="block text-xs font-semibold uppercase tracking-wider text-slate-500 dark:text-slate-400 mb-2">Role / Inquiry Type</label>
+                            <select id="inquiry-type" class="w-full px-4 py-3 rounded-2xl bg-slate-50 dark:bg-slate-800/60 border border-slate-200 dark:border-slate-700 text-sm text-slate-900 dark:text-white focus:outline-none focus:ring-2 focus:ring-blue-600">
+                                <option value="Executive Assistant Role">Executive Assistant (Full-Time / Part-Time)</option>
+                                <option value="Virtual Assistant / Operations">Virtual Assistant & Operations Support</option>
+                                <option value="Creative / Social Media Support">Creative & Social Media Support</option>
+                                <option value="Discovery Call">Schedule an Introductory Call</option>
+                            </select>
+                        </div>
+
+                        <div>
+                            <label for="sender-message" class="block text-xs font-semibold uppercase tracking-wider text-slate-500 dark:text-slate-400 mb-2">Message *</label>
+                            <textarea id="sender-message" rows="4" required placeholder="Tell me briefly about your team, time zone, and how I can help..." class="w-full px-4 py-3 rounded-2xl bg-slate-50 dark:bg-slate-800/60 border border-slate-200 dark:border-slate-700 text-sm text-slate-900 dark:text-white focus:outline-none focus:ring-2 focus:ring-blue-600"></textarea>
+                        </div>
+
+                        <button type="submit" class="w-full sm:w-auto inline-flex items-center justify-center gap-2 px-7 py-3.5 rounded-2xl bg-blue-600 hover:bg-blue-700 text-white font-semibold text-sm transition-all shadow-sm">
+                            <span>Send Message</span>
+                            <i data-lucide="arrow-right" class="w-4 h-4"></i>
+                        </button>
+                    </form>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <!-- Footer -->
+    <footer class="border-t border-slate-200/70 dark:border-slate-800/80 py-8 px-4 sm:px-6 lg:px-8 max-w-6xl mx-auto flex flex-col sm:flex-row items-center justify-between gap-4 text-xs text-slate-500 dark:text-slate-400 no-print">
+        <p>&copy; <span id="year"></span> Darlene Mae Camo. Senior Virtual Assistant | Operations &amp; Administrative Support.</p>
+        <p>Built for seamless desktop &amp; mobile viewing.</p>
+    </footer>
+
+    <!-- PROJECT DETAIL MODAL -->
+    <div id="project-modal" class="fixed inset-0 z-50 hidden items-center justify-center p-4 bg-slate-950/70 backdrop-blur-sm no-print" role="dialog" aria-modal="true" aria-labelledby="modal-title">
+        <div class="bg-white dark:bg-editorial-darkCard w-full max-w-2xl rounded-3xl border border-slate-200 dark:border-slate-800 shadow-2xl overflow-hidden animate-fade-in-up">
+            <!-- Modal Header Banner -->
+            <div id="modal-banner" class="h-36 sm:h-44 p-6 flex flex-col justify-between bg-gradient-to-r from-blue-600 to-indigo-700 text-white relative">
+                <div class="flex justify-between items-start">
+                    <span id="modal-category" class="px-3 py-1 rounded-full text-xs font-semibold bg-white/20 backdrop-blur-md">Category</span>
+                    <button onclick="closeProjectModal()" aria-label="Close modal" class="p-2 rounded-xl bg-black/20 hover:bg-black/40 text-white transition-colors">
+                        <i data-lucide="x" class="w-5 h-5"></i>
+                    </button>
+                </div>
+                <h3 id="modal-title" class="font-display text-2xl sm:text-3xl font-bold tracking-tight">Project Title</h3>
+            </div>
+
+            <!-- Modal Body -->
+            <div class="p-6 sm:p-8 space-y-5 max-h-[70vh] overflow-y-auto">
+                <div>
+                    <h4 class="text-xs font-bold uppercase tracking-wider text-slate-400 mb-1.5">Context & Challenge</h4>
+                    <p id="modal-challenge" class="text-sm text-slate-600 dark:text-slate-300 leading-relaxed"></p>
+                </div>
+
+                <div>
+                    <h4 class="text-xs font-bold uppercase tracking-wider text-slate-400 mb-1.5">Execution & Impact</h4>
+                    <ul id="modal-highlights" class="space-y-2 text-sm text-slate-600 dark:text-slate-300 list-disc list-inside"></ul>
+                </div>
+
+                <div>
+                    <h4 class="text-xs font-bold uppercase tracking-wider text-slate-400 mb-2">Tools & Systems Used</h4>
+                    <div id="modal-tools" class="flex flex-wrap gap-2"></div>
+                </div>
+
+                <!-- Modal Footer Links -->
+                <div class="pt-4 border-t border-slate-200 dark:border-slate-800 flex flex-wrap items-center justify-between gap-3">
+                    <a id="modal-live-link" href="#contact" onclick="closeProjectModal()" class="inline-flex items-center gap-2 px-5 py-2.5 rounded-xl bg-blue-600 hover:bg-blue-700 text-white text-xs sm:text-sm font-semibold transition-all">
+                        <span>Request Sample / Walkthrough</span>
+                        <i data-lucide="external-link" class="w-4 h-4"></i>
+                    </a>
+                    <button onclick="closeProjectModal()" class="px-4 py-2.5 rounded-xl text-xs sm:text-sm font-semibold text-slate-600 dark:text-slate-300 hover:bg-slate-100 dark:hover:bg-slate-800 transition-colors">
+                        Close Preview
+                    </button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- APPLICATION LOGIC -->
+    <script>
+        // 1. Portfolio Data (Tailored to Darlene's Executive, Operations & Creative Experience)
+        const projects = [
+            {
+                id: 1,
+                title: "Multi-Time Zone Executive Calendar & Travel System",
+                category: "executive",
+                categoryLabel: "Executive & Travel",
+                summary: "Conflict-free scheduling and flexible itinerary coordination across U.S., European, and Middle Eastern time zones.",
+                challenge: "Supporting busy founders and executives with shifting international meetings, missing conference links, and last-minute flight or itinerary adjustments.",
+                highlights: [
+                    "Audited and standardized calendar invites across US, EU, and ME time zones with verified addresses and video links.",
+                    "Prioritized refundable and flexible flight/hotel bookings to protect budgets during rapid schedule shifts.",
+                    "Delivered concise morning and evening priority briefings for seamless daily alignment."
+                ],
+                tools: ["Google Calendar", "Outlook", "Zoom", "Flight & Travel Portals", "Daily Briefings"],
+                gradient: "from-blue-600 to-indigo-700",
+                icon: "calendar"
+            },
+            {
+                id: 2,
+                title: "CRM Pipeline & Automated Client Follow-Up Workflow",
+                category: "operations",
+                categoryLabel: "CRM & E-Commerce",
+                summary: "End-to-end inbox triage, client proposal drafting, and status tracking using NetHunt CRM and GMass.",
+                challenge: "High volume of incoming client inquiries, background/court record orders, and vendor status checks requiring same-day turnaround.",
+                highlights: [
+                    "Organized lead stages and automated follow-up sequences inside NetHunt CRM and GMass.",
+                    "Drafted tailored service proposals and kept clients updated proactively through order completion.",
+                    "Maintained <24-hour response times across email and client communication channels."
+                ],
+                tools: ["NetHunt CRM", "GMass", "Gmail", "Google Sheets", "Online Research"],
+                gradient: "from-emerald-600 to-teal-700",
+                icon: "database"
+            },
+            {
+                id: 3,
+                title: "Social Media Creatives & Brand Visual Assets",
+                category: "creative",
+                categoryLabel: "Creative & Media",
+                summary: "Cohesive social media graphics, promotional banners, and newsletter visuals built in Canva and Adobe Photoshop.",
+                challenge: "Maintaining consistent, polished visual branding across social channels, email newsletters, and digital courses without external agency delays.",
+                highlights: [
+                    "Designed branded social media posts, promotional graphics, and event banners using Canva and Adobe Photoshop.",
+                    "Edited short-form promotional video clips and podcast assets with CapCut and Filmora.",
+                    "Coordinated publishing schedules alongside email marketing campaigns."
+                ],
+                tools: ["Canva", "Adobe Photoshop", "CapCut", "Filmora", "Social Media"],
+                gradient: "from-purple-600 to-pink-600",
+                icon: "palette"
+            },
+            {
+                id: 4,
+                title: "Kajabi & WordPress Digital Course Operations",
+                category: "creative",
+                categoryLabel: "Creative & Media",
+                summary: "Landing page optimization, digital product setup, and checkout workflow management for online programs.",
+                challenge: "Ensuring smooth customer journeys across landing pages, course modules, and checkout workflows while supporting podcast scheduling.",
+                highlights: [
+                    "Updated and structured WordPress pages and Kajabi courses, products, and checkout flows.",
+                    "Coordinated podcast guest scheduling, show notes, and newsletter distribution.",
+                    "Tested user links and registration forms ahead of campaign launches."
+                ],
+                tools: ["WordPress", "Kajabi", "Podcast Scheduling", "Email Newsletters"],
+                gradient: "from-amber-500 to-orange-600",
+                icon: "layout"
+            },
+            {
+                id: 5,
+                title: "C-Suite & Cross-Stakeholder Coordination",
+                category: "executive",
+                categoryLabel: "Executive & Travel",
+                summary: "Direct administrative support for CEOs, CFOs, and Chairmen across international suppliers and government offices.",
+                challenge: "Coordinating sensitive documentation, compliance timelines, and multi-party communications between executives, clients, and vendors.",
+                highlights: [
+                    "Managed priority follow-ups for CEO, CFO, and Chairman with strict confidentiality.",
+                    "Liaised with local and international suppliers, clients, and government agencies to prevent bottlenecks.",
+                    "Prepared monthly vendor sales summaries and tracked payment schedules accurately."
+                ],
+                tools: ["Executive Support", "Stakeholder Relations", "MS Office", "Compliance Tracking"],
+                gradient: "from-slate-700 to-slate-900",
+                icon: "briefcase"
+            },
+            {
+                id: 6,
+                title: "Multi-Channel E-Commerce & Inventory Operations",
+                category: "operations",
+                categoryLabel: "CRM & E-Commerce",
+                summary: "Amazon FBA and Shopify store management, competitive product research, and inventory reporting.",
+                challenge: "Keeping online storefronts, stock levels, and customer inquiries accurate across fast-moving e-commerce channels.",
+                highlights: [
+                    "Conducted product, keyword, and competitor research using Keepa, Jungle Scout, and Helium 10.",
+                    "Monitored Shopify and Amazon Seller Central orders, inventory reports, and Voice of the Customer feedback.",
+                    "Resolved customer inquiries across live chat, email, SMS, and phone."
+                ],
+                tools: ["Amazon Seller Central", "Shopify", "Helium 10", "Jungle Scout", "Keepa"],
+                gradient: "from-cyan-600 to-blue-700",
+                icon: "shopping-bag"
+            }
+        ];
+
+        // 2. Render Portfolio Cards
+        const portfolioGrid = document.getElementById('portfolio-grid');
+        function renderProjects(filter = 'all') {
+            portfolioGrid.innerHTML = '';
+            const filtered = filter === 'all' ? projects : projects.filter(p => p.category === filter);
+
+            filtered.forEach(project => {
+                const card = document.createElement('article');
+                card.className = "group bg-white dark:bg-editorial-darkCard rounded-3xl border border-slate-200/80 dark:border-slate-800 overflow-hidden shadow-sm hover:shadow-md hover:-translate-y-1 transition-all duration-300 flex flex-col justify-between cursor-pointer";
+                card.onclick = () => openProjectModal(project.id);
+
+                card.innerHTML = `
+                    <div>
+                        <div class="h-32 bg-gradient-to-r ${project.gradient} p-5 flex items-start justify-between text-white">
+                            <span class="px-3 py-1 rounded-full text-[11px] font-semibold bg-white/20 backdrop-blur-sm">
+                                ${project.categoryLabel}
+                            </span>
+                            <div class="w-9 h-9 rounded-xl bg-white/15 flex items-center justify-center">
+                                <i data-lucide="${project.icon}" class="w-4 h-4"></i>
+                            </div>
+                        </div>
+                        <div class="p-6 space-y-3">
+                            <h3 class="font-display font-bold text-lg text-slate-900 dark:text-white group-hover:text-blue-600 dark:group-hover:text-blue-400 transition-colors leading-snug">
+                                ${project.title}
+                            </h3>
+                            <p class="text-sm text-slate-600 dark:text-slate-300 leading-relaxed">
+                                ${project.summary}
+                            </p>
+                        </div>
+                    </div>
+                    <div class="px-6 pb-6 pt-2 flex items-center justify-between border-t border-slate-100 dark:border-slate-800/70">
+                        <div class="flex flex-wrap gap-1.5">
+                            ${project.tools.slice(0, 2).map(tool => `<span class="px-2.5 py-1 rounded-lg text-[11px] font-medium bg-slate-100 dark:bg-slate-800 text-slate-600 dark:text-slate-300">${tool}</span>`).join('')}
+                        </div>
+                        <span class="inline-flex items-center gap-1 text-xs font-semibold text-blue-600 dark:text-blue-400">
+                            Details <i data-lucide="arrow-up-right" class="w-3.5 h-3.5"></i>
+                        </span>
+                    </div>
+                `;
+                portfolioGrid.appendChild(card);
+            });
+            lucide.createIcons();
+        }
+
+        // 3. Portfolio Filter Controls
+        document.querySelectorAll('.filter-btn').forEach(btn => {
+            btn.addEventListener('click', () => {
+                document.querySelectorAll('.filter-btn').forEach(b => {
+                    b.classList.remove('active', 'bg-slate-900', 'dark:bg-white', 'text-white', 'dark:text-slate-900');
+                    b.classList.add('bg-white', 'dark:bg-editorial-darkCard', 'text-slate-600', 'dark:text-slate-300', 'border', 'border-slate-200', 'dark:border-slate-800');
+                });
+                btn.classList.add('active', 'bg-slate-900', 'dark:bg-white', 'text-white', 'dark:text-slate-900');
+                btn.classList.remove('bg-white', 'dark:bg-editorial-darkCard', 'text-slate-600', 'dark:text-slate-300', 'border', 'border-slate-200', 'dark:border-slate-800');
+                
+                renderProjects(btn.dataset.filter);
+            });
+        });
+
+        // 4. Project Modal Logic
+        const modal = document.getElementById('project-modal');
+        function openProjectModal(id) {
+            const project = projects.find(p => p.id === id);
+            if (!project) return;
+
+            document.getElementById('modal-banner').className = `h-36 sm:h-44 p-6 flex flex-col justify-between bg-gradient-to-r ${project.gradient} text-white relative`;
+            document.getElementById('modal-category').textContent = project.categoryLabel;
+            document.getElementById('modal-title').textContent = project.title;
+            document.getElementById('modal-challenge').textContent = project.challenge;
+
+            const highlightsList = document.getElementById('modal-highlights');
+            highlightsList.innerHTML = project.highlights.map(item => `<li>${item}</li>`).join('');
+
+            const toolsContainer = document.getElementById('modal-tools');
+            toolsContainer.innerHTML = project.tools.map(tool => `<span class="px-3 py-1 rounded-xl text-xs font-medium bg-slate-100 dark:bg-slate-800 text-slate-700 dark:text-slate-300">${tool}</span>`).join('');
+
+            modal.classList.remove('hidden');
+            modal.classList.add('flex');
+            document.body.style.overflow = 'hidden';
+            lucide.createIcons();
+        }
+
+        function closeProjectModal() {
+            modal.classList.add('hidden');
+            modal.classList.remove('flex');
+            document.body.style.overflow = '';
+        }
+
+        modal.addEventListener('click', (e) => {
+            if (e.target === modal) closeProjectModal();
+        });
+        document.addEventListener('keydown', (e) => {
+            if (e.key === 'Escape' && !modal.classList.contains('hidden')) closeProjectModal();
+        });
+
+        // 5. Interactive CV Tabs
+        function switchCvTab(tabName) {
+            document.querySelectorAll('.cv-panel').forEach(panel => panel.classList.add('hidden'));
+            document.getElementById(`panel-${tabName}`).classList.remove('hidden');
+
+            document.querySelectorAll('.cv-tab').forEach(tab => {
+                tab.classList.remove('bg-slate-900', 'dark:bg-white', 'text-white', 'dark:text-slate-900');
+                tab.classList.add('text-slate-600', 'dark:text-slate-400');
+            });
+            const activeTab = document.getElementById(`tab-${tabName}`);
+            activeTab.classList.add('bg-slate-900', 'dark:bg-white', 'text-white', 'dark:text-slate-900');
+            activeTab.classList.remove('text-slate-600', 'dark:text-slate-400');
+        }
+
+        // 6. Dark / Light Theme Toggle
+        const themeToggle = document.getElementById('theme-toggle');
+        const htmlEl = document.documentElement;
+
+        if (localStorage.getItem('theme') === 'dark' || (!localStorage.getItem('theme') && window.matchMedia('(prefers-color-scheme: dark)').matches)) {
+            htmlEl.classList.add('dark');
+        }
+
+        themeToggle.addEventListener('click', () => {
+            htmlEl.classList.toggle('dark');
+            localStorage.setItem('theme', htmlEl.classList.contains('dark') ? 'dark' : 'light');
+        });
+
+        // 7. Mobile Navigation Toggle
+        const mobileMenuBtn = document.getElementById('mobile-menu-btn');
+        const mobileMenu = document.getElementById('mobile-menu');
+        mobileMenuBtn.addEventListener('click', () => {
+            mobileMenu.classList.toggle('hidden');
+        });
+        mobileMenu.querySelectorAll('a').forEach(link => {
+            link.addEventListener('click', () => mobileMenu.classList.add('hidden'));
+        });
+
+        // 8. Toast Notification & Clipboard Helpers (Using execCommand fallback per environment safety)
+        let toastTimeout;
+        function showToast(message) {
+            const toast = document.getElementById('toast');
+            document.getElementById('toast-message').textContent = message;
+            toast.classList.remove('translate-y-24', 'opacity-0');
+            clearTimeout(toastTimeout);
+            toastTimeout = setTimeout(() => {
+                toast.classList.add('translate-y-24', 'opacity-0');
+            }, 3200);
+        }
+
+        function copyToClipboard(text, successMsg) {
+            try {
+                const tempInput = document.createElement('textarea');
+                tempInput.value = text;
+                tempInput.style.position = 'fixed';
+                tempInput.style.opacity = '0';
+                document.body.appendChild(tempInput);
+                tempInput.select();
+                document.execCommand('copy');
+                document.body.removeChild(tempInput);
+                showToast(successMsg);
+            } catch (err) {
+                showToast('Unable to copy automatically.');
+            }
+        }
+
+        function copyResumeText() {
+            const summary = "Darlene Mae Camo | Senior Virtual Assistant | Operations & Administrative Support | 20+ years supporting founders & global teams across administrative operations, CRM/inbox management (NetHunt, GMass), e-commerce, and creative production (Canva, Photoshop). Contact: darlenecamoava@gmail.com | +63 945 531 5208";
+            copyToClipboard(summary, 'Professional summary copied to clipboard!');
+        }
+// ... existing code ... -->
